@@ -1,16 +1,72 @@
-# React + Vite
+# Pura Belleza – E-commerce React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Repositorio
 
-Currently, two official plugins are available:
+https://github.com/Kevingamarra/ProyectoFinal-React-Gamarra
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## Descripción
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Pura Belleza es una **Single Page Application (SPA) de e-commerce** desarrollada con **React + Vite**.  
+La aplicación permite visualizar un catálogo de productos de cosmética, ver el detalle de cada producto, agregar productos al carrito y finalizar la compra.
 
-## Expanding the ESLint configuration
+Los productos se obtienen dinámicamente desde **Firebase Firestore** y al confirmar una compra se genera una **orden en la base de datos**.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## Tecnologías utilizadas
+
+- React
+- Vite
+- React Router
+- Context API
+- Firebase Firestore
+- Bootstrap
+- Swiper.js
+
+---
+
+## Funcionalidades
+
+- Catálogo dinámico de productos desde Firestore
+- Vista de detalle de productos
+- Carrito de compras con Context API
+- Selección de cantidad con ItemCount
+- Generación de órdenes en Firestore
+- Checkout vía WhatsApp
+- Navegación con React Router
+- Renderizado condicional (carrito vacío, loaders, etc.)
+
+---
+
+## Instalación
+
+Clonar el repositorio:
+
+git clone https://github.com/Kevingamarra/ProyectoFinal-React-Gamarra.git
+
+Instalar dependencias:
+
+npm install
+
+Ejecutar el proyecto:
+
+npm run dev
+
+---
+
+## Base de datos
+
+La aplicación utiliza **Firebase Firestore** con dos colecciones principales:
+
+products → catálogo de productos  
+orders → órdenes generadas al finalizar una compra
+
+---
+
+## Autor
+
+Kevin Gamarra  
+Proyecto final desarrollado para el curso de **React**.
+
