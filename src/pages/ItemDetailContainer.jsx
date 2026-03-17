@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { getProductById } from "../data/products";
+import { doc, getDoc } from "firebase/firestore";
+import { db } from "../firebase/config";
 import ItemDetail from "../components/ItemDetail/ItemDetail";
 
 export default function ItemDetailContainer() {
@@ -12,7 +13,11 @@ export default function ItemDetailContainer() {
     let alive = true;
     setLoading(true);
 
-    getProductById(itemId)
+    getDoc(doc(db, "products", itemId))
+      .then((snapshot) => {
+        if (!snapshot.exists()) return null;
+        return { id: snapshot.id, ...snapshot.data() };
+      })
       .then((data) => {
         if (alive) setItem(data);
       })
@@ -27,8 +32,17 @@ export default function ItemDetailContainer() {
 
   return (
     <section className="container py-4">
-      <Link to="/" className="btn btn-outline-brand mb-3">← Volver</Link>
-      {loading ? <p>Cargando...</p> : item ? <ItemDetail item={item} /> : <p>No se encontró el producto.</p>}
+      <Link to="/" className="btn btn-outline-brand mb-3">
+        ← Volver
+      </Link>
+
+      {loading ? (
+        <p>Cargando...</p>
+      ) : item ? (
+        <ItemDetail item={item} />
+      ) : (
+        <p>No se encontró el producto.</p>
+      )}
     </section>
   );
 }

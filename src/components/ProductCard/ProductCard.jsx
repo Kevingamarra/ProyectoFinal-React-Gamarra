@@ -1,4 +1,9 @@
 export default function ProductCard({ product: p, index = 0, onAdd }) {
+
+  const imgSrc = `/${(p.img || "").includes("img/")
+    ? p.img.replace(/^\/+/, "")
+    : "img/productos/" + p.img.replace(/^\/+/, "")}`;
+
   const aromaBadges = (p.aromas || []).map((a) => (
     <span key={a} className="badge badge-aroma me-1 mb-1">
       {a}
@@ -11,7 +16,7 @@ export default function ProductCard({ product: p, index = 0, onAdd }) {
     <div className="card product shadow-sm reveal" style={{ animationDelay: `${delay}s` }}>
       <div className="img-wrap">
         <img
-          src={p.img}
+          src={imgSrc}
           alt={p.name}
           loading="lazy"
           decoding="async"
@@ -39,7 +44,7 @@ export default function ProductCard({ product: p, index = 0, onAdd }) {
           data-add={p.id}
           aria-label={`Agregar ${p.name} al carrito`}
           type="button"
-          onClick={() => onAdd?.(p)}
+          onClick={() => onAdd?.({ id: p.id, name: p.name, price: p.price, img: p.img, subcat: p.subcat, aromas: p.aromas })}
         >
           Agregar
         </button>

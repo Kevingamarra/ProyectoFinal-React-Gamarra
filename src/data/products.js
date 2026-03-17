@@ -40,7 +40,7 @@ const delay = (ms) => new Promise((res) => setTimeout(res, ms));
 
 export async function getProducts(categoryId) {
   await delay(600);
-  if (!categoryId) return [];
+  if (!categoryId) return products;
   return products.filter((p) => p.category === categoryId);
 }
 

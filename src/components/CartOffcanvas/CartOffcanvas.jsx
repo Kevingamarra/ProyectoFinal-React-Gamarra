@@ -1,3 +1,6 @@
+import { addDoc, collection, serverTimestamp } from "firebase/firestore";
+import { db } from "../../firebase/config";
+
 import { useMemo, useState } from "react";
 
 const WHATSAPP_PHONE = "5491151039074";
@@ -7,7 +10,7 @@ function formatAR(n) {
 }
 
 export default function CartOffcanvas({
-  cart = [],
+  cart: cartItems = [],
   subtotal = 0,
   onAdd,
   onRemoveOne,
@@ -57,7 +60,7 @@ export default function CartOffcanvas({
 
     
     const totalTxt = formatAR(total);
-    const lines = cart.map((p) => `• ${p.name} — ${formatAR(p.price)}`).join("\n");
+    const lines = cartItems.map((p) => `• ${p.name} — ${formatAR(p.price)}`).join("\n");
 
     const direccionBloque =
       metodo === "andreani"
@@ -81,8 +84,20 @@ ${direccionBloque}
     return { text: encodeURIComponent(msg) };
   }
 
-  function checkoutViaWhatsApp() {
-    if (!cart.length) {
+async function createOrder(cart, total) {
+  const order = {
+    items: cart,
+    total: total,
+    date: serverTimestamp()
+  };
+
+  const docRef = await addDoc(collection(db, "orders"), order);
+  return docRef.id;
+}
+
+  async function checkoutViaWhatsApp() {
+    if (!cartItems.length) {
+
       setErr("Tu carrito está vacío.");
       return;
     }
@@ -93,6 +108,9 @@ ${direccionBloque}
       return;
     }
     setErr("");
+
+    const orderId = await createOrder(cartItems, total);
+
 
     const primary = `https://wa.me/${WHATSAPP_PHONE}?text=${result.text}`;
     const fallback = `https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}&text=${result.text}`;
@@ -110,10 +128,10 @@ ${direccionBloque}
 
       <div className="offcanvas-body">
         <ul className="list-group" id="cartItems" aria-live="polite">
-          {cart.length === 0 ? (
+          {cartItems.length === 0 ? (
             <li className="list-group-item text-muted">Tu carrito está vacío.</li>
           ) : (
-            cart.map((it) => (
+            cartItems.map((it) => (
               <li key={it.id} className="list-group-item d-flex justify-content-between align-items-start">
                 <div className="me-2" style={{ minWidth: 0 }}>
                   <div className="fw-semibold text-truncate">{it.name}</div>

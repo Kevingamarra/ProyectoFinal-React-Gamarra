@@ -8,7 +8,7 @@ export default function PerfumeriaGroups({ products = [], order = [], onAdd }) {
   }, {});
 
   const keys = order.length
-    ? order.filter((k) => (groups[k] || []).length > 0)
+    ? Object.keys(groups)
     : Object.keys(groups);
 
   return (
